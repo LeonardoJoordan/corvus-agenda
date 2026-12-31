@@ -3,7 +3,7 @@
 Até a 1.3.0 o programa se chamava Agenda Insistente. O nome antigo continua, de propósito,
 nos identificadores que ninguém vê e que seguram os dados (docs/IDENTIDADE.md)."""
 
-__version__ = "2.0.0-beta.6"
+__version__ = "2.0.0"
 APP_NAME = "Corvus Agenda"
 TAGLINE = "Insistentemente eficiente!"
 HOMEPAGE = "https://github.com/LeonardoJoordan/corvus-agenda"

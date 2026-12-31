@@ -6,10 +6,13 @@ calendário do mês e o bilhete das próximas tarefas, sem janela nem barra de t
 
 ![Corvus Agenda](docs/captura.png)
 
+Site: <https://leobelisario.com/CorvusAgenda/> · Também no celular e no tablet:
+[Corvus Agenda para Android](https://github.com/LeonardoJoordan/corvus-agenda-android).
+
 Até a versão 1.3.0, o programa se chamava **Agenda Insistente**. É o mesmo, com outro nome:
 a atualização mantém as suas tarefas, as preferências e a conexão com o Google.
 
-**Versão 2.0.0, em preparação.** Funciona no Linux (X11; testada no Linux Mint 22.3 com Cinnamon) e no
+**Versão 2.0.0.** Funciona no Linux (X11; testada no Linux Mint 22.3 com Cinnamon) e no
 Windows 11. Wayland não foi testado.
 
 - Tarefas por horário, em linhas de meia hora; eventos longos viram blocos que se arrastam e
@@ -30,8 +33,8 @@ Windows 11. Wayland não foi testado.
 ## Instalar
 
 - **Windows 10/11:** baixe `CorvusAgenda-<versão>-instalador.exe` na página de
-  [versões](https://github.com/LeonardoJoordan/corvus-agenda/releases). Não pede
-  administrador. O Windows pode avisar "O Windows protegeu o computador" (o instalador não
+  [versões](https://github.com/LeonardoJoordan/corvus-agenda/releases) (se ele ainda não estiver lá, está
+  em preparação). Não pede administrador. O Windows pode avisar "O Windows protegeu o computador" (o instalador não
   é assinado): "Mais informações" → "Executar assim mesmo".
 - **Linux:** baixe `CorvusAgenda-<versão>-x86_64.AppImage`, dê permissão de execução
   (`chmod +x`) e abra. Para abrir junto com o computador: Preferências → Lembretes →

@@ -39,7 +39,8 @@ telemetria nem publicidade. Detalhes na **[Política de privacidade](PRIVACIDADE
 
 ## Versão, código e licença
 
-Versão 2.0.0, em preparação, para Windows 11 e Linux (X11).
+Versão 2.0.0, para Windows 11 e Linux (X11). Também há o
+[Corvus Agenda para Android](https://github.com/LeonardoJoordan/corvus-agenda-android).
 
 Software livre sob a GNU GPL v3. Código-fonte, relato de problemas e contato:
 <https://github.com/LeonardoJoordan/corvus-agenda>.

@@ -1,6 +1,6 @@
 # Mudanças
 
-## 2.0.0 (em preparação)
+## 2.0.0 (31/12/2026)
 
 - **Nome novo: Corvus Agenda - Insistentemente eficiente!** É o mesmo programa. A atualização mantém
   as tarefas, as preferências, o início automático e a conexão com o Google. A agenda que já
