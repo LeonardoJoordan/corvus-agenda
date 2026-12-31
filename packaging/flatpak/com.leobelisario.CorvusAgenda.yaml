@@ -1,0 +1,103 @@
+# Flatpak do Corvus Agenda. Quem chama é o build_flatpak.py, que prepara antes build/flatpak/app
+# (o programa) e build/flatpak/wheels (o PySide6 fixado em requirements.txt).
+id: com.leobelisario.CorvusAgenda
+branch: stable
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: corvus-agenda
+
+finish-args:
+  # Só X11 (no Wayland, pelo XWayland): a janela recortada, "sempre por cima" e a posição
+  # escolhida pelo programa não existem no Wayland.
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  # Google Agenda: a API e o endereço 127.0.0.1 para onde o navegador volta depois do login.
+  - --share=network
+  # As mesmas pastas da versão AppImage (nome antigo de propósito, docs/IDENTIDADE.md):
+  # trocar de uma para a outra não perde as tarefas, as preferências nem o login.
+  - --filesystem=xdg-data/AgendaInsistente:create
+  - --filesystem=xdg-config/AgendaInsistente:create
+  # "Abrir a agenda quando o computador ligar". O portal que faria isto não existe no Cinnamon.
+  - --filesystem=xdg-config/autostart:create
+  # "Programas com prioridade": os atalhos instalados e os ícones deles, só leitura.
+  - --filesystem=host-os:ro
+  - --filesystem=/var/lib/flatpak:ro
+  - --filesystem=/var/lib/snapd/desktop:ro
+  - --filesystem=xdg-data/flatpak:ro
+  - --filesystem=xdg-data/applications:ro
+  - --filesystem=xdg-data/icons:ro
+  # Ícone na bandeja.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # A janela de escolher arquivo é a do sistema (enxerga as pastas da pessoa).
+  - --env=QT_QPA_PLATFORMTHEME=xdgdesktopportal
+
+modules:
+  # Diz qual é a janela em uso (tela cheia e programas com prioridade); o runtime não traz.
+  - name: xprop
+    sources:
+      - type: archive
+        url: https://www.x.org/releases/individual/app/xprop-1.2.8.tar.xz
+        sha256: d689e2adb7ef7b439f6469b51cda8a7daefc83243854c2a3b8f84d0f029d67ee
+    cleanup:
+      - /share/man
+
+  - name: pyside6
+    buildsystem: simple
+    build-options:
+      strip: false            # os binários do PyPI, como vieram
+      no-debuginfo: true
+    build-commands:
+      - pip3 install --prefix=/app --no-index --find-links=. --no-deps PySide6-Essentials shiboken6
+      # Ferramentas de desenvolvimento e traduções do Qt que a agenda não usa.
+      - |
+        cd /app/lib/python3.*/site-packages/PySide6
+        rm -rf Qt/translations Qt/metatypes Qt/libexec include typesystems glue doc scripts *.pyi
+        rm -rf Qt/qml/QtQuick/VirtualKeyboard Qt/qml/QtQuick/Pdf Qt/qml/QtQuick/Scene2D Qt/qml/QtQuick/Scene3D
+        rm -rf Qt/plugins/designer Qt/plugins/sqldrivers Qt/plugins/qmllint Qt/plugins/qmlls Qt/plugins/qmltooling
+        # estes vêm sem as bibliotecas de que precisam (são dos Addons)
+        rm -f Qt/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so Qt/plugins/imageformats/libqpdf.so
+        rm -f Qt/plugins/imageformats/libqtiff.so
+        rm -rf Qt/plugins/egldeviceintegrations Qt/plugins/platforms/libqeglfs.so
+        rm -rf Qt/qml/QtQuick/Shapes/DesignHelpers Qt/qml/QtWayland/Compositor Qt/qml/QtQml/StateMachine
+        rm -f assistant designer linguist lupdate lrelease qmlls qmlformat qmllint balsam balsamui svgtoqml
+        rm -rf /app/bin/pyside6-* /app/bin/shiboken6*
+    sources:
+      - type: dir
+        path: ../../build/flatpak/wheels
+
+  - name: corvus-agenda
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/share/corvus-agenda
+      - cp -r app/. /app/share/corvus-agenda/
+      - python3 -m compileall -q /app/share/corvus-agenda
+      - install -Dm755 corvus-agenda.sh /app/bin/corvus-agenda
+      - install -Dm755 agendactl.sh /app/bin/agendactl
+      - install -Dm644 -t /app/share/metainfo com.leobelisario.CorvusAgenda.metainfo.xml
+      # o mesmo atalho do AppImage, com os nomes que o Flatpak exige
+      - >-
+        sed -e 's/^Exec=.*/Exec=corvus-agenda/' -e 's/^Icon=.*/Icon=com.leobelisario.CorvusAgenda/'
+        corvus-agenda.desktop > com.leobelisario.CorvusAgenda.desktop
+      - install -Dm644 -t /app/share/applications com.leobelisario.CorvusAgenda.desktop
+      - |
+        icons=/app/share/icons/hicolor
+        install -Dm644 icons/corvus-agenda.svg $icons/scalable/apps/com.leobelisario.CorvusAgenda.svg
+        install -Dm644 icons/corvus-agenda.png $icons/512x512/apps/com.leobelisario.CorvusAgenda.png
+        install -Dm644 icons/corvus-agenda-256.png $icons/256x256/apps/com.leobelisario.CorvusAgenda.png
+    sources:
+      - type: dir
+        path: ../../build/flatpak/app
+        dest: app
+      - type: dir
+        path: ../../assets/icons
+        dest: icons
+      - type: file
+        path: ../linux/corvus-agenda.desktop
+      - type: file
+        path: corvus-agenda.sh
+      - type: file
+        path: agendactl.sh
+      - type: file
+        path: com.leobelisario.CorvusAgenda.metainfo.xml

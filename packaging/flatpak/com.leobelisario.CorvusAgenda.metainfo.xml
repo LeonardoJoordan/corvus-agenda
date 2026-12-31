@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.leobelisario.CorvusAgenda</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Corvus Agenda</name>
+  <summary>Insistently efficient! The planner that shows up on its own</summary>
+  <summary xml:lang="pt_BR">Insistentemente eficiente! A agenda que aparece sozinha na tela</summary>
+  <developer id="com.leobelisario">
+    <name>Leonardo Joordan</name>
+  </developer>
+  <description>
+    <p>A hand-drawn paper planner that floats on your desktop. It does not wait for you to remember it: it shows up by itself when something is due. The interface is in Brazilian Portuguese.</p>
+    <p xml:lang="pt_BR">Uma agenda de papel desenhada à mão que flutua na área de trabalho. Ela não espera você se lembrar dela: aparece sozinha quando há algo por fazer.</p>
+    <ul>
+      <li>Daily page, monthly calendar and upcoming tasks</li>
+      <li xml:lang="pt_BR">Folha do dia, calendário do mês e próximas tarefas</li>
+      <li>One paper crow for each task that is running late</li>
+      <li xml:lang="pt_BR">Um corvo de papel para cada tarefa atrasada</li>
+      <li>Repeating tasks and two-way sync with Google Calendar</li>
+      <li xml:lang="pt_BR">Tarefas que se repetem e sincronização com o Google Agenda</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.leobelisario.CorvusAgenda.desktop</launchable>
+  <url type="homepage">https://github.com/LeonardoJoordan/corvus-agenda</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

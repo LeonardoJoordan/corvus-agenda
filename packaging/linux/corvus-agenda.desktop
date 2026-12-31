@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Corvus Agenda
+GenericName=Agenda
+Comment=Insistentemente eficiente! A agenda que aparece sozinha na tela
+Exec=CorvusAgenda
+Icon=corvus-agenda
+Terminal=false
+Categories=Office;Calendar;
+Keywords=agenda;corvus;insistente;tarefas;calendário;lembrete;
+StartupWMClass=Agenda
+StartupNotify=false

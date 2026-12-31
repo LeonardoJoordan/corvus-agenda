@@ -1,0 +1,33 @@
+{
+  "sobre": "A história contada na aba Sobre, texto de Leonardo (30/12/2026), igual no computador e no Android (lá, app/src/main/assets/historia.json). De onde vem cada coisa: docs/IDENTIDADE.md.",
+  "partes": [
+    {
+      "titulo": "O nome",
+      "paragrafos": [
+        "Entre as estrelas do céu austral, há uma pequena constelação chamada Corvus, o Corvo.",
+        "Conta a mitologia que Apolo enviou um corvo para buscar água. Pelo caminho, a ave encontrou uma figueira e resolveu esperar que os frutos amadurecessem. Voltou com a água, um considerável atraso e uma desculpa pouco convincente.",
+        "Convenhamos, uma história bastante familiar.",
+        "A ele se uniu Agenda, do latim, “as coisas que devem ser feitas”. E assim nasceu a Corvus Agenda, ironicamente inspirada em um antigo procrastinador."
+      ]
+    },
+    {
+      "titulo": "Por que ela insiste",
+      "paragrafos": [
+        "Toda agenda começa com boas intenções. Até que, um dia, esquecemos de consultá-la e, pouco a pouco, esquecemos da sua própria existência.",
+        "Há uma curiosa contradição nisso. Para que uma agenda nos ajude a lembrar das coisas, precisamos primeiro nos lembrar dela.",
+        "Foi para resolver esse pequeno paradoxo que o Corvus nasceu.",
+        "Se alguém aqui precisa se lembrar da agenda, que seja a própria agenda."
+      ]
+    },
+    {
+      "titulo": "A lenda dos corvos",
+      "paragrafos": [
+        "Dizem que, desde o episódio da figueira, os corvos carregam uma curiosa missão de redenção.",
+        "A cada tarefa atrasada, um pequeno corvo deixa as estrelas e vem pousar na sua agenda. Travessos e insistentes, eles se acomodam entre as páginas e as espirais. Tente espantá-los e eles voarão até o compromisso esquecido para lhe dar algumas bicadas.",
+        "Concluída a tarefa, o pequeno corvo estará livre para voltar ao céu.",
+        "E, aos poucos, à medida que a agenda se esvazia de corvos, o céu volta a se encher de estrelas."
+      ],
+      "fim": "Faça suas tarefas. Liberte os corvos."
+    }
+  ]
+}
